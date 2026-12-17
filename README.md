@@ -11,4 +11,4 @@ lab = inputs.agents-lab.lib.agentsLab {
 };
 ```
 
-Then `lab.soul`, `lab.workspace` and `lab.settings` feed `services.hermes-agent`.
+Then `lab.soul`, `lab.workspace` and `lab.settings` feed `services.hermes-agent`; `lab.engineering` is the executors' shared context ([`persona/engineering.md`](./persona/engineering.md)).
