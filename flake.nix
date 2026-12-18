@@ -7,7 +7,7 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      example = { workspaceRoot = "/var/lib/hermes/workspace"; };
+      example = { name = "Lab"; workspaceRoot = "/var/lib/hermes/workspace"; };
     in
     {
       # The host passes its facts (paths, endpoints, models) and runs the result under hermes-agent's NixOS module.

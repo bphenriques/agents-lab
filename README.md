@@ -7,7 +7,7 @@ This repo is the team's definition: persona, skills and tool policy. The host ru
 ```nix
 lab = inputs.agents-lab.lib.agentsLab {
   inherit pkgs;
-  facts.workspaceRoot = "/var/lib/hermes/workspace";
+  facts = { name = "Lab"; workspaceRoot = "/var/lib/hermes/workspace"; };
 };
 ```
 

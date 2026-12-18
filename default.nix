@@ -15,7 +15,7 @@ let
   };
 in
 {
-  soul = builtins.readFile ./persona/SOUL.md + "\n" + engineering;
+  soul = builtins.replaceStrings [ "@name@" ] [ facts.name ] (builtins.readFile ./persona/SOUL.md) + "\n" + engineering;
   workspace = builtins.readFile ./persona/workspace.md;
   # Claude Code's user-level context (~/.claude/CLAUDE.md): the standards Lab works by.
   inherit engineering;
