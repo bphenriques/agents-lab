@@ -40,7 +40,11 @@ git push origin HEAD:refs/for/main -o topic=<topic> -o title="<title>" -o descri
 
 ## Report
 
+- First line, always: who did it. "Local", or which part Claude Code did and with which model ("Claude (opus) scoped,
+  local built"). Say so if Claude was unavailable.
 - What changed, and the pull request.
-- Who did it: you, or Claude Code and why. Say so if Claude was unavailable.
 - The checks: run and their result, or not run and why.
+- Dev environment: which language servers the shell has and lacks (from the check after branching), and what would
+  have made this task easier (a tool, a server, a faster check). Each proposal is a commit in this pull request, or a
+  line here for the user to decide.
 - Friction: what this skill or the machine got wrong, if anything.

@@ -1,6 +1,6 @@
 # agents-lab
 
-A coding team for [hermes-agent](https://github.com/NousResearch/hermes-agent): an engineer the user talks to from a phone. It works on the local model and hands scoping, research and hard problems to Claude Code.
+A coding team for [hermes-agent](https://github.com/NousResearch/hermes-agent): an engineer the user talks to from a phone. It works on the local model, and hands a task to Claude Code only when the user asks.
 
 This repo is the team's definition: persona, skills and tool policy. The host runs it and owns the model, network, mounts and state.
 

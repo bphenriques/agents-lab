@@ -1,12 +1,17 @@
 ---
 name: claude
-description: Hand a task to Claude Code, on the user's subscription. Load when the user names Claude, or to scope, research or think through a hard problem.
+description: Hand a task to Claude Code, on the user's subscription. Load only when the user asks for Claude in this task.
 ---
 
 # Claude
 
-Claude Code is stronger than you and metered. Use it when the user names it, or to scope, research or reason through a
-problem you cannot settle yourself. A change you can see how to make, you make. "Local only" from the user means never.
+Claude Code is metered: it runs only when the user asks for it, for the part they ask (scope it, review it, build it).
+Everything else stays with you.
+
+## Model
+
+The user may name one ("use Claude Opus", "with sonnet"): pass it as `--model <name>`, lower case (`opus`, `sonnet`,
+`haiku`, or a full model id). Unnamed, omit the flag and Claude Code uses its default.
 
 ## Brief
 
@@ -17,7 +22,7 @@ Three lines: the goal, the inputs (files, links, what the user said), and the ou
 In the repository's checkout, with `terminal`, `background=true` and `notify_on_complete=true`. Tell the user it started.
 
 ```sh
-claude -p "<brief>" --output-format json --dangerously-skip-permissions < /dev/null
+claude -p "<brief>" [--model <name>] --output-format json --dangerously-skip-permissions < /dev/null
 ```
 
 The output is JSON: `result` is the answer, `session_id` names the session. Keep the id with the task: a follow-up on
