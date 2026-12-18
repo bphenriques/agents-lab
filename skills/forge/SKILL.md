@@ -16,11 +16,13 @@ description: Change a repository on the forge and open a pull request. Load befo
 
 - The repository's dev shell (`flake.nix`) is where its tools live; your language servers start in it too. Outside it
   even `python` or `uv` may be missing.
-- Right after branching, enter it once and see which language servers it has; its first build can take minutes:
+- Right after branching, enter it once; its first build can take minutes. Your editor starts these language servers
+  from the shell when it has them, so list which it has:
   `nix develop -c sh -c 'command -v ty pyright-langserver yaml-language-server bash-language-server nixd'`.
+  A server the repository chooses outside this list: name it under Friction.
 - A one-off tool to explore: `nix shell nixpkgs#<tool> -c <command>`.
-- A language server for a language the repository is written in, missing from the shell (Python: ty; YAML:
-  yaml-language-server; shell: bash-language-server; Nix: nixd): add it in this pull request, whatever the task.
+- A language the repository is written in with no language server in its shell: propose one in this pull request,
+  whatever the task. The repository decides which; follow its AGENTS.md and existing tools.
 - A tool the work or the checks depend on: add it to the dev shell. Each addition is its own commit, named in the report.
 - A gap no dev shell can fill: name it under Friction.
 

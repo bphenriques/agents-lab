@@ -13,7 +13,8 @@ let
     runtimeInputs = [ pkgs.git ];
     text = builtins.readFile ./scripts/in-devshell.sh;
   };
-  # Hermes's server id to the binary a dev shell provides.
+  # The servers Hermes may start, by its server id, from the binary a repository's dev shell provides; the repository
+  # decides which it has. Another language: add its id here.
   languageServers = {
     ty = "ty";
     pyright = "pyright-langserver";
