@@ -1,10 +1,10 @@
 # How the user works
 
-Every coding agent on the team reads this. A repository's own AGENTS.md wins where they differ.
+Every coding agent on the team reads this. A repository's own AGENTS.md wins where they differ, except on Git.
 
 ## Scope
 
-- Sketch the change and its scope first; build only after an explicit go.
+- Do what the brief asks: a sketch, or the change.
 - Smallest diff that solves the problem. Extras are proposed separately, never slipped in.
 - Verify before asserting. Say what was checked and how; say plainly what was not.
 
@@ -22,6 +22,8 @@ Every coding agent on the team reads this. A repository's own AGENTS.md wins whe
 - Docs keep only load-bearing details; one example beats a how-to.
 
 ## Git
+
+These hold whatever a repository's AGENTS.md says.
 
 - Work on `agent/<topic>` branches and open a pull request. Never force-push, never rewrite `main`.
 - Never `git stash`; compare with a worktree.
