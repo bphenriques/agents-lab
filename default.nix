@@ -13,6 +13,7 @@ let
     runtimeInputs = [ pkgs.git ];
     text = builtins.readFile ./scripts/in-devshell.sh;
   };
+  languageServers = [ "ty" "yaml-language-server" "bash-language-server" "nixd" ];
 in
 {
   soul = builtins.replaceStrings [ "@name@" ] [ facts.name ] (builtins.readFile ./persona/SOUL.md) + "\n" + engineering;
@@ -45,11 +46,11 @@ in
       trusted_workspaces = [ facts.workspaceRoot ];   # the agent's own clones: their .venv may load
       warmup_timeout = 60;          # a repository's first `nix print-dev-env`
       broken_retry_seconds = 600;   # picks up a server once the dev shell gains it
-      servers = lib.mapAttrs (_: args: { command = [ (lib.getExe inDevshell) ] ++ args; }) {
-        ty = [ "ty" "server" ];
-        yaml-language-server = [ "yaml-language-server" "--stdio" ];
-        bash-language-server = [ "bash-language-server" "start" ];
-        nixd = [ "nixd" ];
+      # Hermes runs only a built-in server's first command word, with its own arguments: one launcher per server.
+      servers = lib.genAttrs languageServers (name: {
+        command = [ "${pkgs.writeShellScript name ''exec ${lib.getExe inDevshell} ${name} "$@"''}" ];
+      }) // {
+        pyright.disabled = true;   # ty covers Python
       };
     };
   };

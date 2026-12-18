@@ -14,7 +14,10 @@ description: Change a repository on the forge and open a pull request. Load befo
 
 ## Tools
 
-- The repository's dev shell (`flake.nix`) is where its tools live; your language servers start in it too.
+- The repository's dev shell (`flake.nix`) is where its tools live; your language servers start in it too. Outside it
+  even `python` or `uv` may be missing.
+- Right after branching, enter it once and see which language servers it has; its first build can take minutes:
+  `nix develop -c sh -c 'command -v ty yaml-language-server bash-language-server nixd'`.
 - A one-off tool to explore: `nix shell nixpkgs#<tool> -c <command>`.
 - A tool the work or the checks depend on, or a missing language server: add it to the dev shell as its own commit in
   the pull request, and say so in the report.
