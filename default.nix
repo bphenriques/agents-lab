@@ -13,7 +13,14 @@ let
     runtimeInputs = [ pkgs.git ];
     text = builtins.readFile ./scripts/in-devshell.sh;
   };
-  languageServers = [ "ty" "yaml-language-server" "bash-language-server" "nixd" ];
+  # Hermes's server id to the binary a dev shell provides.
+  languageServers = {
+    ty = "ty";
+    pyright = "pyright-langserver";
+    yaml-language-server = "yaml-language-server";
+    bash-language-server = "bash-language-server";
+    nixd = "nixd";
+  };
 in
 {
   soul = builtins.replaceStrings [ "@name@" ] [ facts.name ] (builtins.readFile ./persona/SOUL.md) + "\n" + engineering;
@@ -47,11 +54,10 @@ in
       warmup_timeout = 60;          # a repository's first `nix print-dev-env`
       broken_retry_seconds = 600;   # picks up a server once the dev shell gains it
       # Hermes runs only a built-in server's first command word, with its own arguments: one launcher per server.
-      servers = lib.genAttrs languageServers (name: {
-        command = [ "${pkgs.writeShellScript name ''exec ${lib.getExe inDevshell} ${name} "$@"''}" ];
-      }) // {
-        pyright.disabled = true;   # ty covers Python
-      };
+      # Not one is disabled: the dev shell decides which run (disabling pyright would also disable ty, its stand-in).
+      servers = lib.mapAttrs (id: binary: {
+        command = [ "${pkgs.writeShellScript id ''exec ${lib.getExe inDevshell} ${binary} "$@"''}" ];
+      }) languageServers;
     };
   };
 }
