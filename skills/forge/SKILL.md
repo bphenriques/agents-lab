@@ -8,8 +8,17 @@ description: Change a repository on the forge and open a pull request. Load befo
 ## Repository
 
 - Clone from the forge named in the workspace's AGENTS.md into the workspace, once per repository.
-- Work on a branch `agent/<topic>`, never on `main`.
+- Every task starts fresh: `git fetch origin && git switch -c agent/<topic> origin/main`. Never `main`, never a
+  branch left from another task.
 - Read the repository's AGENTS.md before changing anything: its checks and its pull request rules.
+
+## Tools
+
+- The repository's dev shell (`flake.nix`) is where its tools live; your language servers start in it too.
+- A one-off tool to explore: `nix shell nixpkgs#<tool> -c <command>`.
+- A tool the work or the checks depend on, or a missing language server: add it to the dev shell as its own commit in
+  the pull request, and say so in the report.
+- A gap no dev shell can fill: name it under Friction.
 
 ## Checks
 

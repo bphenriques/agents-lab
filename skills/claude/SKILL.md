@@ -20,7 +20,9 @@ In the repository's checkout, with `terminal`, `background=true` and `notify_on_
 claude -p "<brief>" --output-format json --dangerously-skip-permissions < /dev/null
 ```
 
-The output is JSON: `result` is the answer, `session_id` resumes it (`--resume <id>`) for a follow-up on the same task.
+The output is JSON: `result` is the answer, `session_id` names the session. Keep the id with the task: a follow-up on
+the same task (a question back, a second look) adds `--resume <session_id>`, so Claude keeps what it already read.
+A new task starts a new session.
 
 ## When it fails
 

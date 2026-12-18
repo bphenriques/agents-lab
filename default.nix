@@ -6,6 +6,13 @@ let
     forge = ./skills/forge;
   };
   engineering = builtins.readFile ./persona/engineering.md;
+
+  # `nix` comes from the host's PATH: the store's client must match its daemon.
+  inDevshell = pkgs.writeShellApplication {
+    name = "in-devshell";
+    runtimeInputs = [ pkgs.git ];
+    text = builtins.readFile ./scripts/in-devshell.sh;
+  };
 in
 {
   soul = builtins.readFile ./persona/SOUL.md + "\n" + engineering;
@@ -31,5 +38,19 @@ in
       creation_nudge_interval = 0;
     };
     curator.enabled = false;
+
+    # Language servers come from each repository's dev shell, never downloaded; a missing one is proposed there.
+    lsp = {
+      install_strategy = "manual";
+      trusted_workspaces = [ facts.workspaceRoot ];   # the agent's own clones: their .venv may load
+      warmup_timeout = 60;          # a repository's first `nix print-dev-env`
+      broken_retry_seconds = 600;   # picks up a server once the dev shell gains it
+      servers = lib.mapAttrs (_: args: { command = [ (lib.getExe inDevshell) ] ++ args; }) {
+        ty = [ "ty" "server" ];
+        yaml-language-server = [ "yaml-language-server" "--stdio" ];
+        bash-language-server = [ "bash-language-server" "start" ];
+        nixd = [ "nixd" ];
+      };
+    };
   };
 }
