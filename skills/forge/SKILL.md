@@ -19,8 +19,9 @@ description: Change a repository on the forge and open a pull request. Load befo
 - Right after branching, enter it once and see which language servers it has; its first build can take minutes:
   `nix develop -c sh -c 'command -v ty pyright-langserver yaml-language-server bash-language-server nixd'`.
 - A one-off tool to explore: `nix shell nixpkgs#<tool> -c <command>`.
-- A tool the work or the checks depend on, or a missing language server: add it to the dev shell as its own commit in
-  the pull request, and say so in the report.
+- A language server for a language the repository is written in, missing from the shell (Python: ty; YAML:
+  yaml-language-server; shell: bash-language-server; Nix: nixd): add it in this pull request, whatever the task.
+- A tool the work or the checks depend on: add it to the dev shell. Each addition is its own commit, named in the report.
 - A gap no dev shell can fill: name it under Friction.
 
 ## Checks
